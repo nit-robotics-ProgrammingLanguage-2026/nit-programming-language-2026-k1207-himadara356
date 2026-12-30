@@ -15,7 +15,7 @@ int main(void)
 
     /* TODO: insert / delete / find をオープンアドレス法(削除フラグ -2)で処理する */
     int q
-    scanf("%d",&q)
+    scanf("%d",&q);
         for (int i = 0; i < n; i++)
     {
         int k;
