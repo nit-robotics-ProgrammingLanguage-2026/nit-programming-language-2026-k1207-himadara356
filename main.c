@@ -53,12 +53,12 @@ for(int i = 0; i < q; i++)
               }
               else
               {
-               while(table[amari]!= k&&comit<9)
+               while(table[amari]!= k&&comit<10)
                    {
                          amari = (amari + 1)% 10;
                          comit = comit + 1;
                        
-                       if(table[amari] != k&&comit>=9)
+                       if(table[amari] != k&&comit>=10)
                        {
                             break;
                        }
@@ -81,7 +81,7 @@ for(int i = 0; i < q; i++)
               }
               else
               {
-               while(table[amari]!= k&&comit<9)
+               while(table[amari]!= k&&comit<10)
                    {
                          amari = (amari + 1)% 10;
                          comit = comit + 1;
@@ -91,7 +91,7 @@ for(int i = 0; i < q; i++)
                            printf("FOUND\n");
                             break;
                        }
-                       if(table[amari] != k&&comit>=9)
+                       if(table[amari] != k&&comit>=10)
                        {
                            printf("NOT FOUND\n");
                                break;
