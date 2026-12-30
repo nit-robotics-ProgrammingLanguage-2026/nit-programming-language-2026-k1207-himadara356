@@ -22,12 +22,13 @@ int main(void)
         if (scanf("%9s %d", op, &k) != 2)
             return 0;
 
-        int h = (k % 10 + 10) % 10;
+        int h = k % 10;
 
         if (strcmp(op, "insert") == 0)
         {
             int deleted = -1;
             int exists = 0;
+            int empty = -1;
 
             for (int j = 0; j < 10; j++)
             {
@@ -44,18 +45,18 @@ int main(void)
 
                 if (table[pos] == EMPTY)
                 {
-                    if (deleted != -1)
-                        table[deleted] = k;
-                    else
-                        table[pos] = k;
-
-                    exists = 1;
+                    empty = pos;
                     break;
                 }
             }
 
-            if (!exists && deleted != -1)
-                table[deleted] = k;
+            if (!exists)
+            {
+                if (deleted != -1)
+                    table[deleted] = k;
+                else if (empty != -1)
+                    table[empty] = k;
+            }
         }
         else if (strcmp(op, "delete") == 0)
         {
@@ -94,7 +95,7 @@ int main(void)
             if (found)
                 printf("FOUND\n");
             else
-                printf("NOT FOUND\n");
+                printf("NOT_FOUND\n");
         }
     }
 
