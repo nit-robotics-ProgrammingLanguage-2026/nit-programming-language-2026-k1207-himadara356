@@ -25,31 +25,17 @@ int main(void)
         if (strcmp(op, "insert") == 0)
         {
             int h = k % 10;
-            int empty = -1;
 
             for (int j = 0; j < 10; j++)
             {
                 int pos = (h + j) % 10;
 
-                if (table[pos] == k)
+                if (table[pos] == EMPTY || table[pos] == DELETED)
                 {
-                    empty = -1;
-                    break;
-                }
-
-                if (table[pos] == DELETED && empty == -1)
-                    empty = pos;
-
-                if (table[pos] == EMPTY)
-                {
-                    if (empty == -1)
-                        empty = pos;
+                    table[pos] = k;
                     break;
                 }
             }
-
-            if (empty != -1)
-                table[empty] = k;
         }
 
         else if (strcmp(op, "delete") == 0)
@@ -65,9 +51,6 @@ int main(void)
                     table[pos] = DELETED;
                     break;
                 }
-
-                if (table[pos] == EMPTY)
-                    break;
             }
         }
 
@@ -85,9 +68,6 @@ int main(void)
                     found = 1;
                     break;
                 }
-
-                if (table[pos] == EMPTY)
-                    break;
             }
 
             if (found == 1)
@@ -99,3 +79,4 @@ int main(void)
 
     return 0;
 }
+ 
