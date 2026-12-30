@@ -22,26 +22,43 @@ int main(void)
         if (scanf("%9s %d", op, &k) != 2)
             return 0;
 
+        int h = (k % 10 + 10) % 10;
+
         if (strcmp(op, "insert") == 0)
         {
-            int h = k % 10;
+            int deleted = -1;
+            int exists = 0;
 
             for (int j = 0; j < 10; j++)
             {
                 int pos = (h + j) % 10;
 
-                if (table[pos] == EMPTY || table[pos] == DELETED)
+                if (table[pos] == k)
                 {
-                    table[pos] = k;
+                    exists = 1;
+                    break;
+                }
+
+                if (table[pos] == DELETED && deleted == -1)
+                    deleted = pos;
+
+                if (table[pos] == EMPTY)
+                {
+                    if (deleted != -1)
+                        table[deleted] = k;
+                    else
+                        table[pos] = k;
+
+                    exists = 1;
                     break;
                 }
             }
-        }
 
+            if (!exists && deleted != -1)
+                table[deleted] = k;
+        }
         else if (strcmp(op, "delete") == 0)
         {
-            int h = k % 10;
-
             for (int j = 0; j < 10; j++)
             {
                 int pos = (h + j) % 10;
@@ -51,12 +68,13 @@ int main(void)
                     table[pos] = DELETED;
                     break;
                 }
+
+                if (table[pos] == EMPTY)
+                    break;
             }
         }
-
         else if (strcmp(op, "find") == 0)
         {
-            int h = k % 10;
             int found = 0;
 
             for (int j = 0; j < 10; j++)
@@ -68,9 +86,12 @@ int main(void)
                     found = 1;
                     break;
                 }
+
+                if (table[pos] == EMPTY)
+                    break;
             }
 
-            if (found == 1)
+            if (found)
                 printf("FOUND\n");
             else
                 printf("NOT FOUND\n");
@@ -79,4 +100,3 @@ int main(void)
 
     return 0;
 }
- 
